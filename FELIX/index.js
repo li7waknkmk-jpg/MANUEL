@@ -1,7 +1,8 @@
 "use strict";
 const edwinFca = (() => {
   const path = require("path");
-  const fs = require("fs");
+  const { toCanonical } = require("./arabic-commands");
+const fs = require("fs");
   const candidates = [
     path.join(__dirname, "..", "edwin-fca"),
     path.join(process.cwd(), "edwin-fca"),
@@ -65,14 +66,14 @@ const COMMANDS_DIR = resolveExistingDir([
   path.join(__dirname, "commands"),
   path.join(ROOT, "commands"),
   path.join(process.cwd(), "commands"),
-  path.join(process.cwd(), "FELIX", "commands")
+  path.join(process.cwd(), "MANUEL", "commands")
 ]);
 
 const EVENTS_DIR = resolveExistingDir([
   path.join(__dirname, "events"),
   path.join(ROOT, "events"),
   path.join(process.cwd(), "events"),
-  path.join(process.cwd(), "FELIX", "events")
+  path.join(process.cwd(), "MANUEL", "events")
 ]);
 
 const DATA_DIR = path.resolve(process.env.FELIX_DATA_DIR || path.join(os.tmpdir(), "felix-data"));
@@ -176,14 +177,14 @@ function getSessionDeveloperSettings(src = {}) {
 
 const devSettings = getSessionDeveloperSettings(savedConfig);
 const config = {
-  BOT_NAME: String(sessionConfig.BOT_NAME || savedConfig.BOT_NAME || "FELIX"),
-  BOT_NICK: String(sessionConfig.BOT_NICK || savedConfig.BOT_NICK || "FELIX"),
+  BOT_NAME: String(sessionConfig.BOT_NAME || savedConfig.BOT_NAME || "MANUEL"),
+  BOT_NICK: String(sessionConfig.BOT_NICK || savedConfig.BOT_NICK || "MANUEL"),
   NICK_GUARD_ENABLED: Boolean(sessionConfig.NICK_GUARD_ENABLED ?? savedConfig.NICK_GUARD_ENABLED ?? false),
   DEV_ID: devSettings.id,
   DEV_IDS: devSettings.ids,
-  DEV_NICK: String(sessionConfig.DEV_NICK || (SESSION_ID === "1" ? savedConfig.DEV_NICK : "") || "FELIX DEVELOPER"),
+  DEV_NICK: String(sessionConfig.DEV_NICK || (SESSION_ID === "1" ? savedConfig.DEV_NICK : "") || "MANUEL DEVELOPER"),
   DEV_NICK_GUARD_ENABLED: Boolean(sessionConfig.DEV_NICK_GUARD_ENABLED ?? (SESSION_ID === "1" ? savedConfig.DEV_NICK_GUARD_ENABLED : undefined) ?? false),
-  DEV_NAME: String(sessionConfig.DEV_NAME || savedConfig.DEV_NAME || "FELIX DEVELOPER"),
+  DEV_NAME: String(sessionConfig.DEV_NAME || savedConfig.DEV_NAME || "MANUEL DEVELOPER"),
   DEV_PROFILE_URL: String(sessionConfig.DEV_PROFILE_URL || savedConfig.DEV_PROFILE_URL || "")
 };
 
@@ -247,7 +248,7 @@ let accountSafetyCooldownUntil = 0;
 
 const RANDOM_WORDS = [
   "برق", "سحاب", "شفق", "نجم", "صقر", "موج", "فجر", "قمة", "أفق", "عاصفة",
-  "FELIX", "edwin-fca", "Railway", "MQTT", "GraphQL", "Cipher", "Pulse"
+  "MANUEL", "edwin-fca", "Railway", "MQTT", "GraphQL", "Cipher", "Pulse"
 ];
 
 const RANDOM_KAZA = [
@@ -1512,6 +1513,7 @@ fcaLogin({ appState }, { listenEvents: true, selfListen: true, updatePresence: f
       args = body.trim().split(/\s+/); cmd = args[0].toLowerCase();
     }
     if (!cmd) return;
+    if (!commands[cmd]) { const canon = toCanonical(cmd); if (canon !== cmd && commands[canon]) { cmd = canon; args[0] = canon; } }
     if (args.rawText === undefined) {
       const line = body.startsWith(PREFIX) ? body.slice(PREFIX.length) : body.replace(/^(?:\/|!)/, "");
       args.rawText = line.match(/^\s*\S+(?:\s+([\s\S]*))?$/)?.[1] || "";

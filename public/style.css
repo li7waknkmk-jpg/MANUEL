@@ -13,7 +13,7 @@
 @media(max-width:760px){.login-shell{grid-template-columns:1fr}.login-art{display:none}.login-card{width:min(410px,88%);padding:30px 0}.sidebar{width:auto;height:62px;inset:auto 0 0;padding:6px 9px;border:0;border-top:1px solid var(--line);background:rgba(23,21,21,.97);backdrop-filter:blur(12px)}.brand-row,.side-label,.side-bottom{display:none}.side-nav{display:flex;justify-content:space-around;gap:3px}.nav-item{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:5px 3px;font-size:8px}.nav-item b{display:none}.nav-icon{font-size:17px}.nav-item.active{box-shadow:inset 0 -2px #dd0000}.main-area{margin:0;padding:0 15px 80px}.topbar{height:61px}.top-live,.top-date{display:none}.profile-chip small{display:none}.hero-heading{align-items:flex-start;gap:10px}.hero-heading h1{font-size:22px}.hero-heading p{font-size:9px;line-height:1.8;max-width:270px}.ghost-btn{white-space:nowrap;padding:9px 10px;font-size:8px}.view-section{padding-top:26px}.metric-grid{gap:8px}.metric-card{padding:13px;min-height:113px}.metric-value{font-size:23px}.session-grid,.bottom-grid{grid-template-columns:1fr}.section-heading{margin-top:26px}.session-grid-large{gap:12px}.page-footer{gap:10px;font-size:7px}.page-footer span:last-child{text-align:left}.modal-card{padding:17px}.logs-toolbar{align-items:flex-start;gap:10px;flex-direction:column}.terminal-body{font-size:9px}.session-count{display:none}}
 @media(min-width:1500px){.main-area{padding-left:55px;padding-right:55px}.metric-grid{gap:17px}.session-grid{gap:18px}.view-section{padding-top:46px}}
 
-/* FELIX visual refresh */
+/* MANUEL visual refresh */
 :root{--bg:#0b0b0b;--bg2:#141212;--panel:#181717;--panel2:#211f1f;--line:rgba(221,0,0,.18);--purple:#dd0000;--cyan:#ffce00;--green:#39e6ad;--amber:#ffbd62}
 body{background:radial-gradient(ellipse at 78% -10%,rgba(227,36,29,.18),transparent 38%),radial-gradient(ellipse at 4% 44%,rgba(82,76,76,.13),transparent 30%),#0b0b0b}
 .login-art{background:radial-gradient(ellipse at 50% 42%,rgba(232,71,65,.27),transparent 48%),linear-gradient(145deg,#161414,#0b0b0b)}
@@ -36,14 +36,14 @@ body{background:radial-gradient(ellipse at 78% -10%,rgba(227,36,29,.18),transpar
 .action-btn.start,.ghost-btn:hover{border-color:rgba(221,0,0,.48);color:#dd0000;background:rgba(229,48,41,.12)}
 @media(max-width:760px){.login-mascot{height:125px}.login-wordmark{font-size:34px}.login-card{padding:28px 22px}}
 
-/* FELIX login emblem */
+/* MANUEL login emblem */
 .login-emblem{width:178px;height:178px;display:grid;place-items:center;position:relative;z-index:1;margin:0 auto 18px;border:1px solid rgba(221,0,0,.55);border-radius:42px;background:linear-gradient(145deg,rgba(232,77,72,.22),rgba(21,20,20,.72));box-shadow:0 0 0 10px rgba(221,0,0,.045),0 0 65px rgba(232,78,73,.34),inset 0 0 34px rgba(221,0,0,.14);transform:rotate(-5deg)}
 .login-emblem:before,.login-emblem:after{content:"";position:absolute;inset:12px;border:1px solid rgba(221,0,0,.22);border-radius:31px}
 .login-emblem:after{inset:25px;border-color:rgba(221,0,0,.12);border-radius:23px}
 .login-emblem span{font:900 112px/1 var(--latin);color:#dd0000;letter-spacing:-9px;text-shadow:0 0 18px rgba(221,0,0,.95),0 0 48px rgba(221,0,0,.8);transform:rotate(5deg);z-index:1}
 @media(max-width:760px){.login-emblem{width:124px;height:124px;border-radius:30px;margin-bottom:12px}.login-emblem span{font-size:78px}.login-emblem:before{inset:9px;border-radius:23px}.login-emblem:after{inset:18px;border-radius:16px}}
 
-/* FELIX MUSIC CENTER */
+/* MANUEL MUSIC CENTER */
 .music-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:16px}
 .music-status-card{min-height:104px}
 .music-status-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ccc7c7;font-size:11px}
