@@ -554,14 +554,21 @@ async function handle(req, res) {
         if (Date.now() - last < 1500) return sendJson(res, 429, { error: "أرسل ببطء: انتظر ثانية ونصف بين الرسائل." });
         lastRemoteSend.set(sessionId, Date.now());
       }
-      if (action === "send" && req.method === "POST") return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:send", threadID, text }));
+      if (action === "send" && req.method === "POST") return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:send", threadID, text, replyTo: String(body.replyTo || "") }));
       if (action === "sendimage" && req.method === "POST") {
         const match = /^data:image\/(jpeg|png|webp|gif);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.image || ""));
         if (!match) return sendJson(res, 400, { error: "صورة غير صالحة." });
         const file = path.join(os.tmpdir(), `felix-up-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.${match[1] === "jpeg" ? "jpg" : match[1]}`);
         fs.writeFileSync(file, Buffer.from(match[2], "base64"), { mode: 0o600 });
-        try { return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:sendimage", threadID, text, file })); }
+        try { return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:sendimage", threadID, text, file, replyTo: String(body.replyTo || "") })); }
         catch (error) { try { fs.unlinkSync(file); } catch {} throw error; }
+      }
+      if (action === "unsend" && req.method === "POST") { const buf = remoteBuffer(sessionId, threadID); buf.messages = buf.messages.filter(m => m.id !== String(body.messageID || "")); }
+      if (["unsend", "rename", "members", "nickname"].includes(action) && (req.method === "POST" || action === "members")) {
+        const last = lastRemoteSend.get(sessionId) || 0;
+        if (action !== "members" && Date.now() - last < 800) return sendJson(res, 429, { error: "أرسل ببطء." });
+        if (action !== "members") lastRemoteSend.set(sessionId, Date.now());
+        return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:" + action, threadID, text, messageID: String(body.messageID || ""), userID: String(body.userID || "") }));
       }
       if (action === "command" && req.method === "POST") return sendJson(res, 200, await remoteCall(sessionId, { type: "remote:command", threadID, text, isGroup: body.isGroup !== false }));
       if (action === "img" && req.method === "GET") {

@@ -85,7 +85,7 @@ function renderStatus(data) {
   state.lastStatus = data;
   state.sessions = data.sessions || [];
   const online = state.sessions.filter(item => item.running).length;
-  $("#onlineCount").innerHTML = `${online} <small>/ 2</small>`;
+  $("#onlineCount").innerHTML = `${online} <small>/ ${state.sessions.length || 3}</small>`;
   $("#messageCount").textContent = number(data.totals.messages);
   $("#commandCount").textContent = number(data.totals.commands);
   $("#memoryValue").innerHTML = `${number(data.system.memoryMb)} <small>MB</small>`;
